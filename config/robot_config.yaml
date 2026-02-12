@@ -1,0 +1,96 @@
+# 机器人配置文件
+
+robot:
+  name: "RM_Serial_Wheeled-leg_Robot"
+  type: "wheeled_legged"
+  
+  joints:
+    - name: "lf0_Joint"
+      type: "revolute"
+      limits: [-0.3363, 1.3479]
+      max_effort: 30.0
+      
+    - name: "lf1_Joint"
+      type: "revolute"
+      limits: [-1.0, 1.25]
+      max_effort: 30.0
+      
+    - name: "l_wheel_Joint"
+      type: "revolute"
+      limits: [-inf, inf]
+      max_effort: 5.0
+      
+    - name: "rf0_Joint"
+      type: "revolute"
+      limits: [-1.3479, 0.3363]
+      max_effort: 30.0
+      
+    - name: "rf1_Joint"
+      type: "revolute"
+      limits: [-1.25, 1.0]
+      max_effort: 30.0
+      
+    - name: "r_wheel_Joint"
+      type: "revolute"
+      limits: [-inf, inf]
+      max_effort: 5.0
+
+  links:
+    - name: "base_link"
+      mass: 8.8
+      com: [-0.0076, 0.0067, 0.123056]
+      
+    - name: "lf0_Link"
+      mass: 0.16
+      
+    - name: "lf1_Link"
+      mass: 0.36
+      
+    - name: "l_wheel_Link"
+      mass: 1.22
+      
+    - name: "rf0_Link"
+      mass: 0.16
+      
+    - name: "rf1_Link"
+      mass: 0.36
+      
+    - name: "r_wheel_Link"
+      mass: 1.22
+
+  actuators:
+    - name: "lf0_motor"
+      joint: "lf0_Joint"
+      type: "motor"
+      max_torque: 30.0
+      
+    - name: "lf1_motor"
+      joint: "lf1_Joint"
+      type: "motor"
+      max_torque: 30.0
+      
+    - name: "l_wheel_motor"
+      joint: "l_wheel_Joint"
+      type: "motor"
+      max_torque: 5.0
+      
+    - name: "rf0_motor"
+      joint: "rf0_Joint"
+      type: "motor"
+      max_torque: 30.0
+      
+    - name: "rf1_motor"
+      joint: "rf1_Joint"
+      type: "motor"
+      max_torque: 30.0
+      
+    - name: "r_wheel_motor"
+      joint: "r_wheel_Joint"
+      type: "motor"
+      max_torque: 5.0
+
+  physical_properties:
+    wheel_radius: 0.0675
+    wheel_base: 0.341
+    base_height: 0.8
+    total_mass: 10.8  # 估算总质量

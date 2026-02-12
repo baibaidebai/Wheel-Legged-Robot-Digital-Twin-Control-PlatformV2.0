@@ -1,0 +1,31 @@
+# Sim2Sim 仿真配置文件
+
+simulation:
+  simulator_type: "mujoco"
+  model_path: "robot/model/RM_Serial_Wheeled-leg_Robot/mjcf/RM_Serial_Wheeled-leg_Robot_wiki.xml"
+  time_step: 0.002
+  gravity: [0, 0, -9.81]
+  control_mode: "torque"
+  enable_viewer: false
+
+controller:
+  type: "balance"
+  parameters:
+    kp: 100.0
+    kd: 10.0
+    ki: 0.0
+    max_torque: 30.0
+    target_height: 0.8
+    target_orientation: 0.0
+
+experiment:
+  max_steps: 5000
+  log_data: true
+  save_metrics: true
+  render: false
+
+logging:
+  log_dir: "logs"
+  log_level: "INFO"
+  save_state_history: true
+  save_action_history: true
